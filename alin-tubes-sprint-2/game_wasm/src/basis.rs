@@ -1,6 +1,6 @@
 use crate::linalg::Vec2;
 
-/// det B = a.x * b.y - b.x * a.y
+///// det B = a.x * b.y - b.x * a.y
 pub fn determinant(a: Vec2, b: Vec2) -> f32 {
     a.x * b.y - b.x * a.y
 }
@@ -10,10 +10,17 @@ pub fn spans_plane(a: Vec2, b: Vec2) -> bool {
     determinant(a, b).abs() > 1e-6
 }
 
-
-/// Koordinat target dalam basis terurut (a, b).
-pub fn coordinates_in_basis(_a: Vec2, _b: Vec2, _target: Vec2) -> Option<Vec2> {
-    todo!("Kembalikan None jika kolom dependen, atau selesaikan Bc = target")
+/// Koordinat target dalam basis terurut (a, b): selesaikan Bc = target.
+pub fn coordinates_in_basis(a: Vec2, b: Vec2, target: Vec2) -> Option<Vec2> {
+    // Kolom dependen: tidak ada basis, tidak ada koordinat.
+    if !spans_plane(a, b) {
+        return None;
+    }
+    let det = determinant(a, b);
+    // Aturan Cramer
+    let c1 = determinant(target, b) / det; // kolom pertama diganti t
+    let c2 = determinant(a, target) / det; // kolom kedua diganti t
+    Some(Vec2::new(c1, c2))
 }
 
 #[cfg(test)]
