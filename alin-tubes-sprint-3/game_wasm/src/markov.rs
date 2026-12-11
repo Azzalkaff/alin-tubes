@@ -7,7 +7,6 @@ pub fn advance<const N: usize>(
     distribution: Distribution<N>,
     transition: Transition<N>,
 ) -> Distribution<N> {
-    // Entry [destination][source]: new[i] = sum over j of P[i][j] * x[j].
     let mut next = [0.0; N];
     for destination in 0..N {
         for source in 0..N {
