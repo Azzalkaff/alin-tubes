@@ -1,0 +1,55 @@
+{
+  "characters": {
+    "fadil": {
+      "name": "Fadil",
+      "color": "#9ece6a",
+      "mouths": {
+        "dir": "/assets/mouth_sprite/fadhil/",
+        "ext": ".png",
+        "files": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
+      }
+    },
+    "luffy": {
+      "name": "Pak Luffy",
+      "color": "#f7768e",
+      "mouths": {
+        "dir": "/assets/mouth_sprite/luffy/",
+        "ext": ".png",
+        "files": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
+      }
+    }
+  },
+
+  "scenes": {
+    "intro": {
+      "lines": [
+        { "c": "fadil", "t": "Senin pagi, jam delapan kurang lima. Laporan praktikum Aljabar Linear harus sampai ke dosen di Lantai 2." },
+        { "c": "fadil", "t": "Tapi hati-hati, ada dosen yang keliling koridor. Jangan sampai ketahuan lagi." }
+      ],
+      "set": { "intro_done": true }
+    },
+
+    "tangga_rusak": {
+      "lines": [
+        { "c": "fadil", "t": "Waduh, tangga ke Lantai 2 patah tiga anak tangga!" },
+        { "c": "fadil", "t": "Di koridor tadi ada balok-balok kecil bergambar panah. Mungkin bisa dipakai buat menambalnya." },
+        { "c": "fadil", "t": "Kuncinya, pilih dua balok yang arahnya beda. Kalau arahnya sejajar, hasilnya cuma mentok di satu garis." }
+      ],
+      "set": { "tangga_hint_done": true }
+    },
+
+    "tangga_jadi": {
+      "lines": [
+        { "c": "fadil", "t": "Berhasil! Dua vektor yang bebas linear memang bisa menjangkau titik mana pun di bidang ini." },
+        { "c": "fadil", "t": "Sekarang tinggal cari dosen penguji dan kumpulkan tugasnya." }
+      ],
+      "set": { "tangga_jadi_done": true }
+    }
+  },
+
+  "triggers": [
+    { "scene": "intro", "floor": "l1", "not": "intro_done", "delay": 800 },
+    { "scene": "tangga_rusak", "floor": "l1", "at": [74, 41], "r": 5, "need": "intro_done", "not": "tangga_hint_done" },
+    { "scene": "tangga_jadi", "on": "stair_open", "not": "tangga_jadi_done", "delay": 500 }
+  ]
+}

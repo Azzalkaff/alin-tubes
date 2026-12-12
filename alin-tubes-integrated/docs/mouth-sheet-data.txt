@@ -1,0 +1,12 @@
+
+* M1: lips pressed firmly together
+* M2: wide open "ah", jaw dropped, upper teeth and tongue visible
+* M3: medium open "eh", slightly spread
+* M4: wide spread "ee", narrow opening, teeth visible
+* M5: rounded medium "oh"
+* M6: small pursed rounded "oo"
+* M7: upper teeth resting on lower lip
+* M8: slightly open, tongue tip behind upper teeth
+* M9: teeth nearly closed, lips parted and slightly spread
+* M10: relaxed half open
+

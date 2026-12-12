@@ -2,6 +2,7 @@ pub mod markov;
 pub mod linalg;
 pub mod basis;
 pub mod npc;
+pub mod puzzle;
 
 use markov::{advance, sample, stationary, Distribution, Transition};
 use serde::Serialize;
