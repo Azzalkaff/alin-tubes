@@ -19,19 +19,18 @@ pub fn advance<const N: usize>(
 /// Find a stationary distribution of a two-state chain by power iteration.
 /// A chain with two absorbing states keeps the uniform starting distribution.
 pub fn stationary(transition: Transition) -> Distribution {
-    const TOLERANCE: f64 = 1e-13;          // batas perubahan antar langkah
-    const MAX_ITERATIONS: usize = 100_000; // batas iterasi
-
-    let mut current = [0.5, 0.5]; // mulai dari distribusi seragam
-    for _ in 0..MAX_ITERATIONS {
-        let next = advance(current, transition); // x(k+1) = P x(k)
-        let change = (next[0] - current[0]).abs().max((next[1] - current[1]).abs());
-        current = next;
-        if change < TOLERANCE {
-            break; // Pπ ≈ π dalam toleransi
+    let mut power = transition;
+    for _ in 0..64 {
+        let mut c0 = advance([power[0][0], power[1][0]], power);
+        let mut c1 = advance([power[0][1], power[1][1]], power);
+        for c in [&mut c0, &mut c1] {
+            let sum = c[0] + c[1];
+            c[0] /= sum;
+            c[1] /= sum;
         }
+        power = [[c0[0], c1[0]], [c0[1], c1[1]]];
     }
-    current
+    advance([0.5, 0.5], power)
 }
 
 /// Sample a state and return the updated RNG seed along with the state index.
